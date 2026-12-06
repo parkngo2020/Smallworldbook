@@ -1,0 +1,746 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Les Petits Dodos</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* Layout: night-sky hero, then a grid of five picture-book covers, a bundle band, a short note, and a reader overlay that turns the 10 pages. */
+:root {
+  --bg: #f4f2fc;
+  --surface: #ffffff;
+  --fg: #26234d;
+  --muted: #625f8a;
+  --line: #dcd8f2;
+  --accent: #5b4fd1;
+  --accent-fg: #ffffff;
+  --moon: #f5c556;
+  --moon-fg: #2a2350;
+  --hero-a: #1a1e52;
+  --hero-b: #3a3c8e;
+  --hero-fg: #f3f1ff;
+  --shadow: 0 6px 24px rgba(40, 35, 100, .12);
+  --font-display: "Fredoka", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 18px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #12142f; --surface: #1d2050; --fg: #ecebff; --muted: #aaa8d6; --line: #2e3270;
+    --accent: #9d93ff; --accent-fg: #12142f; --shadow: 0 6px 24px rgba(0, 0, 0, .4);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #12142f; --surface: #1d2050; --fg: #ecebff; --muted: #aaa8d6; --line: #2e3270;
+  --accent: #9d93ff; --accent-fg: #12142f; --shadow: 0 6px 24px rgba(0, 0, 0, .4);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--fg); font-family: var(--font-body); font-size: 17px; line-height: 1.55; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.15; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--moon); outline-offset: 3px; }
+.wrap {
+  max-width: 1080px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  border: 0; border-radius: 999px; padding: .7rem 1.3rem; font-weight: 800; font-size: 1rem; text-decoration: none;
+  background: var(--accent); color: var(--accent-fg);
+}
+.btn-moon { background: var(--moon); color: var(--moon-fg); }
+.btn-ghost { background: transparent; color: var(--fg); box-shadow: inset 0 0 0 2px var(--line); }
+.btn:hover { filter: brightness(1.06); }
+
+/* Hero */
+.hero {
+  background: linear-gradient(160deg, var(--hero-a), var(--hero-b)); color: var(--hero-fg);
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 2.2rem); padding-bottom: 3rem;
+}
+.hero-in { display: grid; grid-template-columns: 1.1fr .9fr; gap: 2rem; align-items: center; }
+.brand { font-family: var(--font-display); font-weight: 500; letter-spacing: .04em; opacity: .9; margin-bottom: 1.4rem; }
+.hero h1 { font-size: clamp(2rem, 6vw, 3.4rem); margin-bottom: 1rem; }
+.lead { font-size: 1.1rem; max-width: 34ch; margin-bottom: 1.6rem; opacity: .95; }
+.hero-art { border-radius: 28px; overflow: hidden; box-shadow: 0 14px 40px rgba(0, 0, 0, .35); transform: rotate(2deg); min-width: 0; }
+.hero-art svg { display: block; width: 100%; height: auto; }
+
+section { padding-block: 3rem 1rem; }
+.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .4rem 1rem; margin-bottom: 1.4rem; }
+.sec-head h2 { font-size: clamp(1.6rem, 4vw, 2.2rem); }
+.sec-head p { color: var(--muted); }
+
+/* Books */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1.3rem; }
+.card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.cover { border: 0; padding: 0; background: none; display: block; width: 100%; }
+.cover svg { display: block; width: 100%; height: auto; }
+.card-body { padding: 1rem 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .5rem; flex: 1; }
+.card h3 { font-size: 1.3rem; }
+.meta { color: var(--muted); font-size: .95rem; }
+.card-foot { margin-top: auto; padding-top: .6rem; display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
+.price { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; margin-right: auto; font-variant-numeric: tabular-nums; }
+.card .btn { padding: .5rem 1rem; font-size: .95rem; }
+
+/* Bundle */
+.pack { background: var(--surface); border-radius: 26px; box-shadow: var(--shadow); padding: 1.5rem; display: grid; grid-template-columns: 1fr auto; gap: 1.5rem; align-items: center; }
+.pack h2 { font-size: clamp(1.5rem, 4vw, 2rem); margin-bottom: .5rem; }
+.pack p { color: var(--muted); max-width: 46ch; margin-bottom: 1rem; }
+.pack-buy { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; }
+.old { color: var(--muted); text-decoration: line-through; font-variant-numeric: tabular-nums; }
+.minis { display: flex; }
+.minis svg { width: 84px; height: auto; border-radius: 14px; border: 3px solid var(--surface); margin-left: -22px; box-shadow: 0 3px 10px rgba(0, 0, 0, .2); display: block; }
+.minis svg:first-child { margin-left: 0; }
+
+.about { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.4rem; }
+.about h3 { font-size: 1.15rem; margin-bottom: .3rem; }
+.about p { color: var(--muted); }
+footer { padding-block: 2.5rem 6rem; color: var(--muted); font-size: .92rem; }
+
+/* Floating cart button */
+.cart-btn {
+  position: fixed; z-index: 20;
+  right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  border: 0; border-radius: 999px; padding: .8rem 1.2rem; font-weight: 800;
+  background: var(--moon); color: var(--moon-fg); box-shadow: 0 8px 24px rgba(0, 0, 0, .3);
+  display: inline-flex; gap: .6rem; align-items: center;
+}
+.cart-btn .n { background: var(--moon-fg); color: var(--moon); border-radius: 999px; min-width: 1.6rem; height: 1.6rem; display: inline-grid; place-items: center; font-size: .9rem; padding-inline: .4rem; }
+
+/* Overlays */
+.veil { position: fixed; inset: 0; z-index: 40; background: rgba(10, 12, 36, .72); display: flex; align-items: center; justify-content: center; padding: 12px; }
+.veil.side { justify-content: flex-end; align-items: stretch; padding: 0; }
+.reader { background: var(--surface); width: min(560px, 100%); max-height: 100%; border-radius: 24px; overflow: auto; display: flex; flex-direction: column; }
+.reader-top { display: flex; align-items: center; justify-content: space-between; padding: .7rem 1rem; gap: 1rem; }
+.reader-top strong { font-family: var(--font-display); font-weight: 600; }
+.icon-btn { border: 0; background: var(--bg); width: 40px; height: 40px; border-radius: 50%; font-size: 1.2rem; font-weight: 800; }
+.page-art svg { display: block; width: 100%; height: auto; }
+.page-text { padding: 1.2rem 1.4rem .6rem; min-height: 11rem; display: flex; flex-direction: column; justify-content: center; gap: .6rem; text-align: center; }
+.page-text .story { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.1rem, 3.9vw, 1.3rem); line-height: 1.45; }
+.page-text h2 { font-size: clamp(1.7rem, 6vw, 2.2rem); }
+.page-text .sub { color: var(--muted); }
+.reader-nav { display: flex; align-items: center; justify-content: space-between; gap: .6rem; padding: .8rem 1rem 1.1rem; }
+.reader-nav .count { color: var(--muted); font-variant-numeric: tabular-nums; }
+.reader-nav .btn[disabled] { opacity: .35; cursor: default; }
+.reader-buy { padding: 0 1rem 1.2rem; display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; }
+
+.drawer { background: var(--surface); width: min(420px, 100%); height: 100%; overflow: auto; display: flex; flex-direction: column;
+  padding: calc(1rem + env(safe-area-inset-top, 0px)) 1.2rem calc(1.2rem + env(safe-area-inset-bottom, 0px)); padding-right: max(1.2rem, env(safe-area-inset-right, 0px)); }
+.drawer-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+.drawer-head h2 { font-size: 1.5rem; }
+.line { display: grid; grid-template-columns: 64px 1fr auto; gap: .8rem; align-items: center; padding-block: .8rem; border-bottom: 1px solid var(--line); }
+.line svg { width: 64px; height: auto; border-radius: 10px; display: block; }
+.line h3 { font-size: 1rem; }
+.qty { display: inline-flex; align-items: center; gap: .5rem; margin-top: .3rem; }
+.qty button { border: 0; background: var(--bg); width: 28px; height: 28px; border-radius: 50%; font-weight: 800; }
+.line .lp { font-variant-numeric: tabular-nums; font-weight: 800; }
+.empty { color: var(--muted); padding-block: 2rem; text-align: center; }
+.total { display: flex; justify-content: space-between; font-family: var(--font-display); font-size: 1.4rem; padding-block: 1rem .8rem; margin-top: auto; font-variant-numeric: tabular-nums; }
+.note { background: var(--bg); border-radius: 14px; padding: .8rem 1rem; color: var(--muted); font-size: .95rem; margin-top: .8rem; }
+
+.card-foot { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+.card-foot .wide { grid-column: 1 / -1; }
+.buy { flex-direction: column; gap: 0; line-height: 1.25; border-radius: 18px; }
+.buy b { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.buy span { font-size: .85rem; font-weight: 600; }
+.card .buy { padding: .5rem .6rem; }
+.reader-buy .buy { min-width: 9rem; padding: .55rem 1rem; }
+.pack-buy .buy { padding: .6rem 1.2rem; }
+.pack-buy .old { font-size: .85rem; }
+@media (max-width: 720px) {
+  .hero-in { grid-template-columns: 1fr; }
+  .hero-art { transform: none; }
+  .pack { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .card { transition: transform .2s ease; }
+  .card:hover { transform: translateY(-3px); }
+}
+
+.topbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.6rem; }
+.topbar .brand { margin: 0; }
+.lang { display: inline-flex; background: rgba(255, 255, 255, .14); border-radius: 999px; padding: 3px; }
+.lang button { border: 0; background: transparent; color: var(--hero-fg); font-weight: 800; font-size: .85rem; letter-spacing: .04em; padding: .4rem .85rem; border-radius: 999px; }
+.lang button[aria-pressed="true"] { background: var(--moon); color: var(--moon-fg); }
+</style>
+</head>
+<body>
+
+
+<header class="hero">
+  <div class="wrap topbar">
+    <p class="brand">Les Petits Dodos</p>
+    <div class="lang" role="group" data-i18n-aria="langLabel">
+      <button type="button" data-lang="fr" aria-pressed="true">FR</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="it" aria-pressed="false">IT</button>
+    </div>
+  </div>
+  <div class="wrap hero-in">
+    <div>
+      <h1 data-i18n="h1"></h1>
+      <p class="lead" data-i18n="lead"></p>
+      <a class="btn btn-moon" href="#livres" data-i18n="cta"></a>
+    </div>
+    <div class="hero-art" id="heroArt" aria-hidden="true"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="livres">
+    <div class="sec-head">
+      <h2 data-i18n="booksH"></h2>
+      <p data-i18n="booksP"></p>
+    </div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section>
+    <div class="pack" id="pack">
+      <div>
+        <h2 data-i18n="packH"></h2>
+        <p data-i18n="packP"></p>
+        <div class="pack-buy" id="packBuy"></div>
+      </div>
+      <div class="minis" id="minis" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="about">
+      <div><h3 data-i18n="a1h"></h3><p data-i18n="a1p"></p></div>
+      <div><h3 data-i18n="a2h"></h3><p data-i18n="a2p"></p></div>
+      <div><h3 data-i18n="a3h"></h3><p id="aboutPrices"></p></div>
+      <div><h3 data-i18n="a4h"></h3><p data-i18n="a4p"></p></div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p data-i18n="footer"></p>
+</footer>
+
+<button class="cart-btn" id="cartBtn" type="button" aria-haspopup="dialog"><span data-i18n="cart"></span> <span class="n" id="cartN" aria-live="polite">0</span></button>
+
+<div class="veil" id="readerVeil" hidden>
+  <div class="reader" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="reader-top">
+      <strong id="readerTitle"></strong>
+      <button class="icon-btn" id="readerClose" type="button" data-i18n-aria="closeBook">✕</button>
+    </div>
+    <div class="page-art" id="pageArt"></div>
+    <div class="page-text" id="pageText" aria-live="polite"></div>
+    <div class="reader-nav">
+      <button class="btn btn-ghost" id="prev" type="button" data-i18n="prev"></button>
+      <span class="count" id="count"></span>
+      <button class="btn" id="next" type="button" data-i18n="next"></button>
+    </div>
+    <div class="reader-buy" id="readerBuy"></div>
+  </div>
+</div>
+
+<div class="veil side" id="cartVeil" hidden>
+  <div class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="drawer-head">
+      <h2 id="cartTitle" data-i18n="cartTitle"></h2>
+      <button class="icon-btn" id="cartClose" type="button" data-i18n-aria="closeCart">✕</button>
+    </div>
+    <div id="lines"></div>
+    <div class="total"><span data-i18n="total"></span><span id="total">0</span></div>
+    <button class="btn" id="checkout" type="button" data-i18n="checkout"></button>
+    <div class="note" id="checkNote" data-i18n="checkNote" hidden></div>
+  </div>
+</div>
+
+<script>
+(function () {
+  var EYE = function (x, y, w, c) {
+    w = w || 16;
+    return '<path d="M' + x + ' ' + y + ' q' + (w / 2) + ' ' + (w / 2) + ' ' + w + ' 0" fill="none" stroke="' + (c || "#3b3560") + '" stroke-width="3.5" stroke-linecap="round"/>';
+  };
+  var SMILE = function (x, y) {
+    return '<path d="M' + x + ' ' + y + ' q8 6 16 0" fill="none" stroke="#3b3560" stroke-width="3" stroke-linecap="round"/>';
+  };
+
+  /* Original characters drawn in a 200 x 200 box, eyes closed. */
+  var CHAR = {
+    bear:
+      '<circle cx="58" cy="62" r="18" fill="#b98a6b"/><circle cx="142" cy="62" r="18" fill="#b98a6b"/>' +
+      '<circle cx="58" cy="62" r="9" fill="#e8c7a8"/><circle cx="142" cy="62" r="9" fill="#e8c7a8"/>' +
+      '<ellipse cx="100" cy="168" rx="46" ry="34" fill="#b98a6b"/><ellipse cx="100" cy="176" rx="28" ry="22" fill="#e8c7a8"/>' +
+      '<circle cx="100" cy="102" r="52" fill="#c99a78"/><ellipse cx="100" cy="120" rx="22" ry="16" fill="#e8c7a8"/>' +
+      '<ellipse cx="100" cy="113" rx="7" ry="5" fill="#4a3a52"/>' + EYE(76, 98) + EYE(108, 98) + SMILE(92, 126) +
+      '<circle cx="70" cy="116" r="7" fill="#f0a9a0" opacity=".6"/><circle cx="130" cy="116" r="7" fill="#f0a9a0" opacity=".6"/>',
+    sheep:
+      '<g fill="#fbf8ff" stroke="#d9d3f0" stroke-width="2"><circle cx="58" cy="112" r="28"/><circle cx="142" cy="112" r="28"/><circle cx="100" cy="72" r="30"/>' +
+      '<circle cx="70" cy="152" r="26"/><circle cx="130" cy="152" r="26"/><circle cx="100" cy="140" r="34"/></g>' +
+      '<ellipse cx="64" cy="108" rx="15" ry="8" fill="#6b6690" transform="rotate(-20 64 108)"/><ellipse cx="136" cy="108" rx="15" ry="8" fill="#6b6690" transform="rotate(20 136 108)"/>' +
+      '<ellipse cx="100" cy="112" rx="30" ry="32" fill="#6b6690"/>' + EYE(78, 106, 16, "#f3f1ff") + EYE(106, 106, 16, "#f3f1ff") +
+      '<ellipse cx="100" cy="124" rx="6" ry="4" fill="#f0a9a0"/><circle cx="76" cy="122" r="6" fill="#f0a9a0" opacity=".45"/><circle cx="124" cy="122" r="6" fill="#f0a9a0" opacity=".45"/>',
+    owl:
+      '<ellipse cx="50" cy="130" rx="14" ry="34" fill="#8a6fc4"/><ellipse cx="150" cy="130" rx="14" ry="34" fill="#8a6fc4"/>' +
+      '<ellipse cx="100" cy="118" rx="54" ry="62" fill="#a58bd6"/><path d="M58 66 L52 38 L84 58Z" fill="#a58bd6"/><path d="M142 66 L148 38 L116 58Z" fill="#a58bd6"/>' +
+      '<ellipse cx="100" cy="140" rx="34" ry="40" fill="#e5d9fa"/><circle cx="78" cy="96" r="23" fill="#efe7fc"/><circle cx="122" cy="96" r="23" fill="#efe7fc"/>' +
+      EYE(68, 96, 20) + EYE(112, 96, 20) + '<path d="M92 108 L108 108 L100 123Z" fill="#f2b84b"/>' +
+      '<ellipse cx="84" cy="182" rx="12" ry="6" fill="#f2b84b"/><ellipse cx="116" cy="182" rx="12" ry="6" fill="#f2b84b"/>',
+    whale:
+      '<path d="M158 122 Q188 112 192 76 Q176 92 166 86 Q164 104 150 108Z" fill="#5aa6cc"/><path d="M158 124 Q190 132 196 162 Q176 150 168 152 Q164 140 152 136Z" fill="#5aa6cc"/>' +
+      '<path d="M98 78 Q96 58 82 50 M98 78 Q100 58 114 50" fill="none" stroke="#bfe6f7" stroke-width="5" stroke-linecap="round"/><circle cx="80" cy="42" r="4" fill="#bfe6f7"/><circle cx="116" cy="42" r="4" fill="#bfe6f7"/>' +
+      '<ellipse cx="95" cy="125" rx="78" ry="48" fill="#6fb7d9"/><ellipse cx="90" cy="146" rx="60" ry="26" fill="#d6eefa"/>' +
+      '<ellipse cx="110" cy="152" rx="22" ry="9" fill="#5aa6cc" transform="rotate(25 110 152)"/>' + EYE(50, 112) +
+      '<circle cx="46" cy="128" r="7" fill="#f0a9a0" opacity=".6"/><path d="M42 136 q10 8 22 0" fill="none" stroke="#3b3560" stroke-width="3" stroke-linecap="round"/>',
+    rabbit:
+      '<ellipse cx="78" cy="48" rx="13" ry="40" fill="#f4e9e4" transform="rotate(-8 78 48)"/><ellipse cx="122" cy="48" rx="13" ry="40" fill="#f4e9e4" transform="rotate(8 122 48)"/>' +
+      '<ellipse cx="78" cy="52" rx="6" ry="27" fill="#f5b9c0" transform="rotate(-8 78 52)"/><ellipse cx="122" cy="52" rx="6" ry="27" fill="#f5b9c0" transform="rotate(8 122 52)"/>' +
+      '<ellipse cx="100" cy="170" rx="42" ry="32" fill="#f4e9e4"/><circle cx="100" cy="112" r="44" fill="#f8efea"/>' +
+      '<circle cx="70" cy="124" r="8" fill="#f5b9c0" opacity=".7"/><circle cx="130" cy="124" r="8" fill="#f5b9c0" opacity=".7"/>' + EYE(74, 106) + EYE(106, 106) +
+      '<ellipse cx="100" cy="121" rx="6" ry="4.5" fill="#f08fa0"/><path d="M100 126 v5 M100 131 q-6 6 -11 2 M100 131 q6 6 11 2" fill="none" stroke="#3b3560" stroke-width="2.8" stroke-linecap="round"/>'
+  };
+
+
+
+  var LANGS = ["fr", "en", "it"];
+  var LOCALE = { fr: "fr-FR", en: "en-GB", it: "it-IT" };
+  var lang = "fr";
+
+  var UI = {
+    fr: {
+      langLabel: "Langue", h1: "Un petit livre pour chaque doudou",
+      lead: "Cinq histoires de huit pages, une par personnage de nos berceuses. Des phrases courtes, des bâillements, et la fin qui ferme les yeux.",
+      cta: "Voir les livres", booksH: "Les cinq livres", booksP: "Touchez une couverture pour feuilleter les 10 pages.",
+      cardMeta: "10 pages, dont 8 d'histoire. À télécharger ou en livre papier.", flip: "Feuilleter",
+      fmtD: "Numérique", fmtP: "Livre", fmtDLong: "Numérique, à télécharger", fmtPLong: "Livre papier", packPap: "Livres papier",
+      packH: "La collection des cinq",
+      packP: "Nino, Flocon, Mina, Bulle et Poum réunis. Une histoire différente chaque soir de la semaine, et deux soirs pour réclamer la préférée.",
+      packTitle: "La collection des cinq livres",
+      a1h: "Nés des berceuses", a1p: "Chaque personnage vient d'une de nos vidéos de comptines pour s'endormir. Les livres gardent le même calme.",
+      a2h: "Huit pages, pas une de plus", a2p: "Une image, un petit texte. Assez court pour une dernière histoire, assez long pour bâiller deux fois.",
+      a3h: "Numérique ou papier", a3p: "Le livre à télécharger coûte {d}. Le livre papier, à feuilleter au lit, coûte {p}.",
+      a4h: "Une fin qui endort", a4p: "Chaque histoire s'achève sur un personnage endormi, et sur un « bonne nuit » à dire à voix basse.",
+      footer: "Les Petits Dodos. Prix indicatifs : le paiement en ligne n'est pas encore activé sur cette boutique.",
+      cart: "Panier", cartTitle: "Votre panier", total: "Total", checkout: "Passer commande",
+      checkNote: "Le paiement en ligne n'est pas encore activé. Votre panier est gardé sur cet appareil pour l'ouverture de la boutique.",
+      empty: "Le panier est vide. Choisissez une histoire pour ce soir.",
+      prev: "← Avant", next: "Après →", closeBook: "Fermer le livre", closeCart: "Fermer le panier",
+      remove: "Retirer un exemplaire", addOne: "Ajouter un exemplaire", page: "page",
+      coverSub: "Un petit livre de huit pages d'histoire", end: "Fin", endSub: "Bonne nuit, {name}. Bonne nuit, toi.",
+      added: "Ajouté ✓", flipLabel: "Feuilleter {title}"
+    },
+    en: {
+      langLabel: "Language", h1: "A little book for every cuddly friend",
+      lead: "Five stories of eight pages, one for each character from our lullabies. Short sentences, yawns, and an ending that closes little eyes.",
+      cta: "See the books", booksH: "The five books", booksP: "Tap a cover to flip through the 10 pages.",
+      cardMeta: "10 pages, 8 of them story. Download or paper book.", flip: "Flip through",
+      fmtD: "Digital", fmtP: "Paper book", fmtDLong: "Digital download", fmtPLong: "Paper book", packPap: "Paper books",
+      packH: "The collection of five",
+      packP: "Nino, Flocon, Mina, Bulle and Poum together. A different story each night of the week, and two nights to ask for the favorite.",
+      packTitle: "The collection of five books",
+      a1h: "Born from lullabies", a1p: "Every character comes from one of our bedtime nursery rhyme videos. The books keep the same calm.",
+      a2h: "Eight pages, not one more", a2p: "One picture, one short text. Short enough for one last story, long enough for two yawns.",
+      a3h: "Digital or paper", a3p: "The downloadable book costs {d}. The paper book, to flip through in bed, costs {p}.",
+      a4h: "An ending that lulls", a4p: "Every story ends with a sleeping character, and a “good night” to say in a whisper.",
+      footer: "Les Petits Dodos. Indicative prices: online payment is not yet active on this shop.",
+      cart: "Cart", cartTitle: "Your cart", total: "Total", checkout: "Check out",
+      checkNote: "Online payment is not active yet. Your cart is kept on this device for when the shop opens.",
+      empty: "Your cart is empty. Pick a story for tonight.",
+      prev: "← Back", next: "Next →", closeBook: "Close the book", closeCart: "Close the cart",
+      remove: "Remove one copy", addOne: "Add one copy", page: "page",
+      coverSub: "A little book with eight story pages", end: "The End", endSub: "Good night, {name}. Good night, you.",
+      added: "Added ✓", flipLabel: "Flip through {title}"
+    },
+    it: {
+      langLabel: "Lingua", h1: "Un piccolo libro per ogni pupazzo del cuore",
+      lead: "Cinque storie di otto pagine, una per ogni personaggio delle nostre ninne nanne. Frasi brevi, sbadigli e un finale che chiude gli occhi.",
+      cta: "Scopri i libri", booksH: "I cinque libri", booksP: "Tocca una copertina per sfogliare le 10 pagine.",
+      cardMeta: "10 pagine, 8 di storia. Da scaricare o in libro di carta.", flip: "Sfoglia",
+      fmtD: "Digitale", fmtP: "Libro", fmtDLong: "Digitale, da scaricare", fmtPLong: "Libro di carta", packPap: "Libri di carta",
+      packH: "La collezione dei cinque",
+      packP: "Nino, Flocon, Mina, Bulle e Poum insieme. Una storia diversa per ogni sera della settimana, e due sere per chiedere la preferita.",
+      packTitle: "La collezione dei cinque libri",
+      a1h: "Nati dalle ninne nanne", a1p: "Ogni personaggio viene da uno dei nostri video di filastrocche per addormentarsi. I libri mantengono la stessa calma.",
+      a2h: "Otto pagine, non una di più", a2p: "Un'immagine, un breve testo. Abbastanza corto per un'ultima storia, abbastanza lungo per due sbadigli.",
+      a3h: "Digitale o di carta", a3p: "Il libro da scaricare costa {d}. Il libro di carta, da sfogliare a letto, costa {p}.",
+      a4h: "Un finale che fa addormentare", a4p: "Ogni storia finisce con un personaggio addormentato e una «buonanotte» da dire a bassa voce.",
+      footer: "Les Petits Dodos. Prezzi indicativi: il pagamento online non è ancora attivo su questo negozio.",
+      cart: "Carrello", cartTitle: "Il tuo carrello", total: "Totale", checkout: "Ordina",
+      checkNote: "Il pagamento online non è ancora attivo. Il carrello resta salvato su questo dispositivo fino all'apertura del negozio.",
+      empty: "Il carrello è vuoto. Scegli una storia per stasera.",
+      prev: "← Indietro", next: "Avanti →", closeBook: "Chiudi il libro", closeCart: "Chiudi il carrello",
+      remove: "Togli una copia", addOne: "Aggiungi una copia", page: "pagina",
+      coverSub: "Un piccolo libro con otto pagine di storia", end: "Fine", endSub: "Buonanotte, {name}. Buonanotte anche a te.",
+      added: "Aggiunto ✓", flipLabel: "Sfoglia {title}"
+    }
+  };
+  function T(k) { return UI[lang][k]; }
+
+  var BOOKS = [
+    { id: "nino", name: "Nino", animal: "bear", bg: ["#1d2257", "#4a3f94"], seed: 3,
+      title: { fr: "Nino l'ourson s'endort", en: "Nino the Little Bear Falls Asleep", it: "Nino l'orsetto va a dormire" },
+      pages: {
+        fr: [
+          "La nuit tombe doucement sur la grande forêt. Les oiseaux se taisent un par un, et Nino l'ourson bâille un grand, grand bâillement. Il a bien joué aujourd'hui.",
+          "Avant de rentrer, il range ses petits cailloux dans sa poche : le rond, le plat, et celui qui brille un peu. Demain, il les retrouvera, bien au chaud.",
+          "Là-haut, la lune allume sa lanterne dorée. Son rayon glisse sur les sapins, sur la rivière, et dessine un chemin de lumière jusqu'à la grotte de Nino.",
+          "« Bonne nuit, les arbres », murmure Nino. Les feuilles bougent un peu, comme pour répondre. Même le vent baisse la voix pour ne réveiller personne.",
+          "Dans sa grotte, la mousse est douce comme un nuage. Nino tourne une fois, deux fois, trois fois sur lui-même, et trouve enfin la place parfaite.",
+          "Son doudou à rayures l'attend déjà. Nino le serre dans ses bras et lui chuchote tous les secrets de sa journée. Le doudou écoute, il écoute toujours.",
+          "Dehors, les étoiles chantent tout bas une berceuse, une note après l'autre. Pom, pom, pom, pom. La nuit devient lente, chaude et toute ronde.",
+          "Les paupières de Nino sont lourdes, lourdes, lourdes. Il respire doucement, ferme les yeux et sourit. Dodo, petit ours, dodo. À demain dans la forêt."
+        ],
+        en: [
+          "Night falls gently over the big forest. The birds go quiet one by one, and Nino the little bear lets out a huge, huge yawn. He played so hard today.",
+          "Before heading home, he tucks his little pebbles into his pocket: the round one, the flat one, and the one that sparkles a little. Tomorrow he will find them again, nice and warm.",
+          "Up above, the moon lights her golden lantern. Her beam slides over the fir trees and the river, and draws a path of light all the way to Nino's cave.",
+          "“Good night, trees,” whispers Nino. The leaves stir a little, as if to answer. Even the wind lowers its voice so it won't wake anyone.",
+          "Inside his cave, the moss is soft as a cloud. Nino turns around once, twice, three times, and finally finds the perfect spot.",
+          "His striped cuddly toy is already waiting. Nino hugs it tight and whispers every secret of his day. The little friend listens. It always listens.",
+          "Outside, the stars sing a lullaby very softly, one note after another. Pom, pom, pom, pom. The night grows slow, warm and round.",
+          "Nino's eyelids are heavy, heavy, heavy. He breathes slowly, closes his eyes and smiles. Sleep tight, little bear, sleep tight. See you tomorrow in the forest."
+        ],
+        it: [
+          "La notte scende dolcemente sulla grande foresta. Gli uccellini tacciono uno a uno, e Nino l'orsetto fa un grande, grandissimo sbadiglio. Oggi ha giocato tanto.",
+          "Prima di tornare a casa, mette i suoi sassolini in tasca: quello rotondo, quello piatto e quello che brilla un po'. Domani li ritroverà, ben al caldo.",
+          "Lassù, la luna accende la sua lanterna dorata. Il suo raggio scivola sugli abeti, sul fiume, e disegna un sentiero di luce fino alla tana di Nino.",
+          "«Buonanotte, alberi», sussurra Nino. Le foglie si muovono appena, come per rispondere. Anche il vento abbassa la voce per non svegliare nessuno.",
+          "Nella sua tana il muschio è morbido come una nuvola. Nino gira una volta, due volte, tre volte su se stesso, e trova finalmente il posto perfetto.",
+          "Il suo pupazzo a righe lo aspetta già. Nino lo stringe forte e gli sussurra tutti i segreti della sua giornata. Il pupazzo ascolta, ascolta sempre.",
+          "Fuori, le stelle cantano piano una ninna nanna, una nota dopo l'altra. Pom, pom, pom, pom. La notte diventa lenta, calda e tutta rotonda.",
+          "Le palpebre di Nino sono pesanti, pesanti, pesanti. Respira piano, chiude gli occhi e sorride. Fai la nanna, orsetto, fai la nanna. A domani nella foresta."
+        ]
+      } },
+    { id: "flocon", name: "Flocon", animal: "sheep", bg: ["#1e2a63", "#3f5db0"], seed: 7,
+      title: { fr: "Flocon compte les nuages", en: "Flocon Counts the Clouds", it: "Flocon conta le nuvole" },
+      pages: {
+        fr: [
+          "Dans le grand pré, tous les moutons dorment déjà. Tous, sauf Flocon, qui reste les yeux ouverts et regarde le ciel. Il n'arrive pas à s'endormir, ce soir.",
+          "Alors Flocon se met à compter. Un nuage qui passe… deux nuages qui se suivent… Ils avancent lentement, comme des moutons de coton dans le ciel.",
+          "Puis il compte les étoiles. Trois étoiles brillantes, puis quatre, puis cinq. Elles clignent des yeux, l'une après l'autre, comme si elles avaient sommeil aussi.",
+          "Le vent vient lui chuchoter une berceuse dans la laine. Il sent bon l'herbe fraîche et le foin tiède. Flocon se serre un peu dans son manteau.",
+          "Sa laine devient chaude comme une couverture. Il s'y enfonce, tout doucement, jusqu'au bout du nez. Son corps est lourd, et son cœur est tranquille.",
+          "Au loin, les grillons jouent leur musique de nuit. Cri-cri, cri-cri, très bas, très régulier. On dirait qu'ils bercent le pré tout entier.",
+          "Flocon bâille une fois. Il bâille deux fois. Il bâille trois fois, et il perd le compte des nuages. Ce n'est pas grave : il a plus envie de rêver.",
+          "Le pré tout entier s'endort. Les nuages, les étoiles et les grillons se taisent. Bonne nuit, petit Flocon. Fais de beaux rêves de laine."
+        ],
+        en: [
+          "In the big meadow, all the sheep are already asleep. All except Flocon, who keeps his eyes open and watches the sky. He just can't fall asleep tonight.",
+          "So Flocon starts to count. One cloud drifting by… two clouds following… They move slowly, like little cotton sheep in the sky.",
+          "Then he counts the stars. Three bright stars, then four, then five. They blink one after another, as if they were sleepy too.",
+          "The wind comes to whisper a lullaby into his wool. It smells of fresh grass and warm hay. Flocon snuggles a little deeper into his coat.",
+          "His wool grows warm as a blanket. He sinks into it, very gently, all the way to the tip of his nose. His body is heavy, and his heart is calm.",
+          "Far away, the crickets play their night music. Cree-cree, cree-cree, very low, very steady. It sounds like they are rocking the whole meadow.",
+          "Flocon yawns once. He yawns twice. He yawns three times, and he loses count of the clouds. It doesn't matter: he would rather dream.",
+          "The whole meadow falls asleep. The clouds, the stars and the crickets go quiet. Good night, little Flocon. Sweet dreams of wool."
+        ],
+        it: [
+          "Nel grande prato tutte le pecorelle dormono già. Tutte, tranne Flocon, che tiene gli occhi aperti e guarda il cielo. Stasera non riesce proprio ad addormentarsi.",
+          "Allora Flocon comincia a contare. Una nuvola che passa… due nuvole che la seguono… Vanno piano, come pecorelle di cotone nel cielo.",
+          "Poi conta le stelle. Tre stelle luminose, poi quattro, poi cinque. Ammiccano una dopo l'altra, come se avessero sonno anche loro.",
+          "Il vento viene a sussurrargli una ninna nanna tra la lana. Sa di erba fresca e di fieno tiepido. Flocon si rannicchia un po' nel suo cappotto.",
+          "La sua lana diventa calda come una coperta. Ci si affonda, piano piano, fino alla punta del naso. Il corpo è pesante e il cuore è tranquillo.",
+          "In lontananza i grilli suonano la loro musica di notte. Cri-cri, cri-cri, molto piano, molto regolare. Sembra che cullino tutto il prato.",
+          "Flocon sbadiglia una volta. Sbadiglia due volte. Sbadiglia tre volte e perde il conto delle nuvole. Non fa niente: ha più voglia di sognare.",
+          "Tutto il prato si addormenta. Le nuvole, le stelle e i grilli tacciono. Buonanotte, piccolo Flocon. Fai bei sogni di lana."
+        ]
+      } },
+    { id: "mina", name: "Mina", animal: "owl", bg: ["#2a1f5e", "#6a4aa8"], seed: 11,
+      title: { fr: "Mina la chouette a sommeil", en: "Mina the Owl Is Sleepy", it: "Mina la civetta ha sonno" },
+      pages: {
+        fr: [
+          "Mina est la chouette qui veille sur la nuit. Pendant que tout le monde dort, elle surveille la forêt de ses grands yeux ronds. C'est son métier préféré.",
+          "Mais ce soir, quelque chose est différent. Ses ailes sont lourdes, et ses yeux piquent un peu. Mina a sommeil, un tout petit peu sommeil.",
+          "Elle regarde la lune qui se balance doucement dans le ciel, comme une balançoire d'argent. Elle la suit des yeux, de gauche à droite, de droite à gauche.",
+          "Hou, hou, fait-elle tout doucement. Ce n'est plus un cri, c'est presque une chanson. Les petits animaux de la forêt l'entendent et se serrent dans leur lit.",
+          "Alors Mina cache sa tête sous son aile. Il y fait chaud et sombre, comme dans une petite maison de plumes. On n'entend plus que son souffle.",
+          "Les feuilles du grand chêne se mettent à chanter pour elle. Shhh, shhh, shhh. C'est la plus douce des berceuses, celle que la forêt chante aux veilleurs.",
+          "Ses grands yeux ronds deviennent de plus en plus petits. Ils se plissent, ils se ferment, ils se rouvrent à peine… puis ils se ferment pour de bon.",
+          "Mina s'endort sur sa branche. Cette nuit, la forêt veillera toute seule. Les enfants aussi peuvent dormir : la chouette dort, et tout va bien."
+        ],
+        en: [
+          "Mina is the owl who watches over the night. While everyone sleeps, she keeps an eye on the forest with her big round eyes. It is her favorite job.",
+          "But tonight, something is different. Her wings feel heavy and her eyes sting a little. Mina is sleepy, just a tiny bit sleepy.",
+          "She watches the moon swing gently across the sky, like a silver swing. She follows it with her eyes, left to right, right to left.",
+          "Hoo, hoo, she says very softly. It isn't a call anymore, it is almost a song. The little animals of the forest hear her and snuggle into their beds.",
+          "Then Mina tucks her head under her wing. It is warm and dark in there, like a tiny house made of feathers. All you can hear is her breath.",
+          "The leaves of the big oak start to sing for her. Shhh, shhh, shhh. It is the gentlest lullaby, the one the forest sings to its night watchers.",
+          "Her big round eyes grow smaller and smaller. They squint, they close, they barely open again… and then they close for good.",
+          "Mina falls asleep on her branch. Tonight, the forest will watch over itself. Children can sleep too: the owl is sleeping, and all is well."
+        ],
+        it: [
+          "Mina è la civetta che veglia sulla notte. Mentre tutti dormono, controlla la foresta con i suoi grandi occhi rotondi. È il suo lavoro preferito.",
+          "Ma stasera qualcosa è diverso. Le sue ali sono pesanti e gli occhi le pizzicano un po'. Mina ha sonno, solo un pochino di sonno.",
+          "Guarda la luna che dondola piano nel cielo, come un'altalena d'argento. La segue con lo sguardo, da sinistra a destra, da destra a sinistra.",
+          "Uhu, uhu, fa piano piano. Non è più un grido, è quasi una canzone. I piccoli animali del bosco la sentono e si rannicchiano nel loro letto.",
+          "Allora Mina nasconde la testa sotto l'ala. Là sotto è caldo e buio, come in una casetta di piume. Si sente solo il suo respiro.",
+          "Le foglie della grande quercia cominciano a cantare per lei. Shhh, shhh, shhh. È la ninna nanna più dolce, quella che il bosco canta a chi veglia.",
+          "I suoi grandi occhi rotondi diventano sempre più piccoli. Si stringono, si chiudono, si riaprono appena… poi si chiudono davvero.",
+          "Mina si addormenta sul suo ramo. Stanotte il bosco veglierà da solo. Anche i bambini possono dormire: la civetta dorme e va tutto bene."
+        ]
+      } },
+    { id: "bulle", name: "Bulle", animal: "whale", bg: ["#0f2a5c", "#2a79b0"], seed: 5,
+      title: { fr: "Bulle la baleine fait dodo", en: "Bulle the Whale Goes to Sleep", it: "Bulle la balena fa la nanna" },
+      pages: {
+        fr: [
+          "Tout au fond de l'océan, Bulle la baleine nage lentement. Elle a traversé de grandes eaux toute la journée, et maintenant, elle cherche un endroit calme.",
+          "En nageant, elle souffle de jolies bulles. Elles montent, montent, et brillent comme de petites lunes. Chaque bulle emporte avec elle un peu de fatigue.",
+          "Les petits poissons argentés dansent autour d'elle. Ils tournent en rond, de plus en plus doucement, jusqu'à ne plus faire qu'un seul grand ruban brillant.",
+          "Les vagues la bercent, tout doucement, de gauche à droite. Comme un grand lit d'eau qui respire. Bulle se laisse porter sans rien faire du tout.",
+          "Elle chante une chanson grave et tendre, que seules les baleines connaissent. Ouuuh… ouuuh… Le son voyage très loin, jusqu'aux autres baleines endormies.",
+          "À la surface, les étoiles se reflètent sur l'eau tranquille. On dirait un deuxième ciel, rien que pour elle. Bulle lève un œil et lui sourit.",
+          "Ses yeux se ferment au rythme des vagues. Une vague, deux vagues, trois vagues… Elle respire lentement, et ses nageoires se laissent flotter.",
+          "Bulle s'endort, bercée par la mer. Plouf, plouf, plouf, fait l'eau contre son dos. Bonne nuit, grande baleine. Bonne nuit, petit monde sous l'eau."
+        ],
+        en: [
+          "Deep at the bottom of the ocean, Bulle the whale swims slowly. She has crossed great waters all day, and now she is looking for a quiet place.",
+          "As she swims, she blows pretty bubbles. They rise and rise, and shine like tiny moons. Each bubble carries away a little bit of tiredness.",
+          "Little silver fish dance around her. They swirl in circles, slower and slower, until they become one long shimmering ribbon.",
+          "The waves rock her gently, from side to side. Like a big bed of water that breathes. Bulle lets herself be carried, doing nothing at all.",
+          "She sings a deep, tender song that only whales know. Ooooh… ooooh… The sound travels far, all the way to the other sleeping whales.",
+          "On the surface, the stars are reflected in the still water. It looks like a second sky, just for her. Bulle opens one eye and smiles at it.",
+          "Her eyes close in time with the waves. One wave, two waves, three waves… She breathes slowly, and her fins let themselves float.",
+          "Bulle falls asleep, rocked by the sea. Splash, splash, splash, goes the water against her back. Good night, great whale. Good night, little world under the sea."
+        ],
+        it: [
+          "Giù in fondo all'oceano, Bulle la balena nuota lentamente. Ha attraversato grandi acque tutto il giorno e ora cerca un posto tranquillo.",
+          "Mentre nuota, soffia belle bolle. Salgono, salgono, e brillano come piccole lune. Ogni bolla porta via con sé un po' di stanchezza.",
+          "I pesciolini d'argento danzano intorno a lei. Girano in tondo, sempre più piano, fino a diventare un solo lungo nastro luccicante.",
+          "Le onde la cullano, piano piano, da una parte all'altra. Come un grande letto d'acqua che respira. Bulle si lascia portare senza fare niente.",
+          "Canta una canzone grave e dolce, che solo le balene conoscono. Uuuh… uuuh… Il suono viaggia lontano, fino alle altre balene addormentate.",
+          "In superficie le stelle si riflettono sull'acqua tranquilla. Sembra un secondo cielo, solo per lei. Bulle apre un occhio e gli sorride.",
+          "Gli occhi si chiudono al ritmo delle onde. Un'onda, due onde, tre onde… Respira lentamente e le pinne si lasciano galleggiare.",
+          "Bulle si addormenta, cullata dal mare. Ciaf, ciaf, ciaf, fa l'acqua contro il suo dorso. Buonanotte, grande balena. Buonanotte, piccolo mondo sotto il mare."
+        ]
+      } },
+    { id: "poum", name: "Poum", animal: "rabbit", bg: ["#2b2160", "#8a4f9e"], seed: 13,
+      title: { fr: "Poum le lapin rentre au terrier", en: "Poum the Bunny Comes Home", it: "Poum il coniglietto torna nella tana" },
+      pages: {
+        fr: [
+          "Poum le lapin rentre dans son terrier, le nez rose et les pattes fatiguées. Il a sauté, couru et gambadé dans les prés toute la journée.",
+          "Dans le terrier, il fait chaud et sombre. Poum enlève ses petites chaussures pleines d'herbe et les pose bien rangées, l'une à côté de l'autre.",
+          "Ses grandes oreilles écoutent la nuit. Elles n'entendent plus que le vent dans les herbes, et le tic-tac de la pendule du terrier. Tout est calme.",
+          "Sa maman lui prépare une petite tisane de camomille. Poum la boit à petites gorgées, les deux mains autour de la tasse. Elle est tiède, elle est douce.",
+          "Puis il se glisse dans son lit de foin. Sa maman lui remonte la couverture jusqu'au menton, et la borde très fort, comme il aime.",
+          "Un bisou sur le nez, un bisou sur l'oreille gauche, un bisou sur l'oreille droite. Poum rit tout bas, puis il bâille. Les bisous donnent sommeil.",
+          "Dehors, la lune pose un rayon sur son lit. Il est doux et tiède, comme une main posée sur sa joue. Poum cligne des yeux, une fois, deux fois.",
+          "Poum s'endort, les oreilles toutes molles. Chut… le terrier dort. Les carottes dorment, les cailloux dorment, la nuit dort. Bonne nuit, petit lapin."
+        ],
+        en: [
+          "Poum the bunny comes home to his burrow, his nose pink and his paws tired. He has hopped, run and frolicked in the fields all day long.",
+          "Inside the burrow it is warm and dark. Poum takes off his little shoes full of grass and sets them side by side, nice and neat.",
+          "His big ears listen to the night. All they hear is the wind in the grass and the tick-tock of the burrow clock. Everything is calm.",
+          "His mama makes him a little cup of chamomile tea. Poum sips it slowly, both hands around the cup. It is warm and sweet.",
+          "Then he slips into his bed of hay. His mama pulls the blanket up to his chin and tucks him in tight, just the way he likes it.",
+          "A kiss on the nose, a kiss on the left ear, a kiss on the right ear. Poum giggles softly, then yawns. Kisses make you sleepy.",
+          "Outside, the moon lays a ray on his bed. It is soft and warm, like a hand resting on his cheek. Poum blinks, once, twice.",
+          "Poum falls asleep, his ears all floppy. Shh… the burrow is sleeping. The carrots are sleeping, the pebbles are sleeping, the night is sleeping. Good night, little bunny."
+        ],
+        it: [
+          "Poum il coniglietto torna nella sua tana, con il naso rosa e le zampe stanche. Ha saltato, corso e scorrazzato nei prati tutto il giorno.",
+          "Nella tana è caldo e buio. Poum si toglie le scarpette piene d'erba e le mette ben in ordine, una accanto all'altra.",
+          "Le sue grandi orecchie ascoltano la notte. Sentono solo il vento tra l'erba e il tic-tac dell'orologio della tana. Tutto è calmo.",
+          "La sua mamma gli prepara una tazzina di camomilla. Poum la beve a piccoli sorsi, con tutte e due le mani intorno alla tazza. È tiepida, è dolce.",
+          "Poi si infila nel suo letto di fieno. La mamma gli tira su la coperta fino al mento e lo rimbocca bene, come piace a lui.",
+          "Un bacio sul naso, un bacio sull'orecchio sinistro, un bacio sull'orecchio destro. Poum ride piano, poi sbadiglia. I baci fanno venire sonno.",
+          "Fuori, la luna posa un raggio sul suo letto. È dolce e tiepido, come una mano sulla guancia. Poum batte le palpebre, una volta, due volte.",
+          "Poum si addormenta, con le orecchie tutte morbide. Zitti… la tana dorme. Le carote dormono, i sassolini dormono, la notte dorme. Buonanotte, coniglietto."
+        ]
+      } }
+  ];
+  var BY_ID = {};
+  BOOKS.forEach(function (b) { BY_ID[b.id] = b; });
+
+  /* One layout per page: cover, 8 story pages, final page = 10 pages. */
+  var V = [
+    { x: 50, y: 34, s: 1, d: "moon stars" }, { x: 70, y: 56, s: .8, d: "moon stars" }, { x: 18, y: 70, s: .75, d: "cloud stars" },
+    { x: 128, y: 70, s: .75, d: "moon stars" }, { x: 60, y: 44, s: .9, d: "stars cloud" }, { x: 34, y: 60, s: .8, d: "moon zzz" },
+    { x: 100, y: 66, s: .78, d: "stars zzz" }, { x: 70, y: 50, s: .85, d: "moon cloud" }, { x: 50, y: 40, s: .95, d: "moon stars zzz" },
+    { x: 70, y: 56, s: .8, d: "stars" }
+  ];
+
+  function scene(b, i) {
+    var v = V[i], a = b.bg[0], c = b.bg[1], gid = "g" + b.id + i, out = "";
+    out += '<svg viewBox="0 0 300 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="' + b.name + ', ' + T("page") + ' ' + (i + 1) + '">';
+    out += '<defs><linearGradient id="' + gid + '" x1="0" y1="0" x2="' + (i % 2) + '" y2="1"><stop offset="0" stop-color="' + a + '"/><stop offset="1" stop-color="' + c + '"/></linearGradient></defs>';
+    out += '<rect width="300" height="240" fill="url(#' + gid + ')"/>';
+    if (v.d.indexOf("stars") > -1) {
+      for (var k = 0; k < 12; k++) {
+        var px = (k * 73 + i * 41 + b.seed * 17) % 290 + 5, py = (k * 47 + i * 29 + b.seed * 11) % 120 + 8;
+        out += '<circle cx="' + px + '" cy="' + py + '" r="' + (k % 3 === 0 ? 2.3 : 1.4) + '" fill="#fff" opacity="' + (k % 2 ? .6 : .9) + '"/>';
+      }
+    }
+    if (v.d.indexOf("moon") > -1) out += '<circle cx="248" cy="44" r="31" fill="#ffe9a8" opacity=".18"/><circle cx="248" cy="44" r="19" fill="#ffe9a8"/>';
+    if (v.d.indexOf("cloud") > -1) out += '<g fill="#fff" opacity=".85"><circle cx="48" cy="56" r="14"/><circle cx="64" cy="50" r="18"/><circle cx="82" cy="58" r="13"/><rect x="38" y="56" width="54" height="14" rx="7"/></g>';
+    out += '<ellipse cx="150" cy="264" rx="230" ry="62" fill="#0d0f2e" opacity=".35"/>';
+    out += '<g transform="translate(' + v.x + ' ' + v.y + ') scale(' + v.s + ')">' + CHAR[b.animal] + '</g>';
+    if (v.d.indexOf("zzz") > -1) out += '<text x="226" y="132" font-family="Fredoka, sans-serif" font-size="28" fill="#fff" opacity=".9">z</text><text x="246" y="108" font-family="Fredoka, sans-serif" font-size="20" fill="#fff" opacity=".8">z</text>';
+    return out + "</svg>";
+  }
+
+  var $ = function (id) { return document.getElementById(id); };
+  var grid = $("grid"), cur = { b: null, p: 0 }, opener = null;
+
+
+
+  var PRICE = { d: 1.99, p: 6.9 };
+  var PACKP = { d: 8, p: 29 };
+  var PACKOLD = { d: 9.95, p: 34.5 };
+  function money(n) { return new Intl.NumberFormat(LOCALE[lang], { style: "currency", currency: "EUR" }).format(n); }
+  function info(key) {
+    var q = key.split(":"), f = q[1];
+    if (q[0] === "pack") return { title: T("packTitle"), price: PACKP[f], f: f, b: null };
+    return { title: BY_ID[q[0]].title[lang], price: PRICE[f], f: f, b: BY_ID[q[0]] };
+  }
+  function fill(str, vars) {
+    return str.replace(/\{(\w+)\}/g, function (m, k) { return vars[k] != null ? vars[k] : m; });
+  }
+
+  /* Static text, language buttons */
+  function applyStatic() {
+    document.documentElement.lang = lang;
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (el) { el.textContent = T(el.getAttribute("data-i18n")); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria]"), function (el) { el.setAttribute("aria-label", T(el.getAttribute("data-i18n-aria"))); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-lang]"), function (el) {
+      el.setAttribute("aria-pressed", el.getAttribute("data-lang") === lang ? "true" : "false");
+    });
+  }
+
+  function renderCards() {
+    grid.innerHTML = "";
+    BOOKS.forEach(function (b) {
+      var title = b.title[lang], el = document.createElement("article");
+      el.className = "card";
+      el.innerHTML =
+        '<button class="cover" type="button" data-read="' + b.id + '" aria-label="' + fill(T("flipLabel"), { title: title }) + '">' + scene(b, 0) + '</button>' +
+        '<div class="card-body"><h3>' + title + '</h3><p class="meta">' + T("cardMeta") + '</p>' +
+        '<div class="card-foot"><button class="btn btn-ghost wide" type="button" data-read="' + b.id + '">' + T("flip") + '</button>' +
+        '<button class="btn buy" type="button" data-add="' + b.id + ':d"><span>' + T("fmtD") + '</span><b>' + money(PRICE.d) + '</b></button>' +
+        '<button class="btn btn-moon buy" type="button" data-add="' + b.id + ':p"><span>' + T("fmtP") + '</span><b>' + money(PRICE.p) + '</b></button></div></div>';
+      grid.appendChild(el);
+    });
+  }
+  function renderPack() {
+    $("packBuy").innerHTML =
+      '<button class="btn buy" type="button" data-add="pack:d"><span>' + T("fmtDLong") + '</span><b>' + money(PACKP.d) + '</b><s class="old">' + money(PACKOLD.d) + '</s></button>' +
+      '<button class="btn btn-moon buy" type="button" data-add="pack:p"><span>' + T("packPap") + '</span><b>' + money(PACKP.p) + '</b><s class="old">' + money(PACKOLD.p) + '</s></button>';
+    $("aboutPrices").textContent = fill(T("a3p"), { d: money(PRICE.d), p: money(PRICE.p) });
+  }
+
+  /* Reader */
+  function renderPage() {
+    var b = BY_ID[cur.b], p = cur.p, t = $("pageText"), title = b.title[lang];
+    $("readerTitle").textContent = title;
+    $("pageArt").innerHTML = scene(b, p);
+    if (p === 0) t.innerHTML = '<h2>' + title + '</h2><p class="sub">' + T("coverSub") + '</p>';
+    else if (p === 9) t.innerHTML = '<h2>' + T("end") + '</h2><p class="sub">' + fill(T("endSub"), { name: b.name }) + '</p>';
+    else { t.innerHTML = '<p class="story"></p>'; t.firstChild.textContent = b.pages[lang][p - 1]; }
+    $("count").textContent = (p + 1) + " / 10";
+    $("prev").disabled = p === 0;
+    $("next").disabled = p === 9;
+    $("readerBuy").innerHTML = ["d", "p"].map(function (f) {
+      return '<button class="btn buy' + (f === "p" ? " btn-moon" : "") + '" type="button" data-from="reader" data-add="' + b.id + ':' + f + '"><span>' + T(f === "d" ? "fmtD" : "fmtP") + '</span><b>' + money(PRICE[f]) + '</b></button>';
+    }).join("");
+  }
+  function openReader(id) {
+    opener = document.activeElement;
+    cur = { b: id, p: 0 };
+    $("readerVeil").hidden = false;
+    renderPage();
+    $("readerClose").focus();
+  }
+  function closeReader() { $("readerVeil").hidden = true; if (opener && opener.focus) opener.focus(); }
+  function turn(d) { var n = cur.p + d; if (n >= 0 && n <= 9) { cur.p = n; renderPage(); } }
+  $("prev").onclick = function () { turn(-1); };
+  $("next").onclick = function () { turn(1); };
+  $("readerClose").onclick = closeReader;
+  $("readerVeil").addEventListener("click", function (e) { if (e.target === this) closeReader(); });
+
+  /* Cart: keys look like "nino:d" (digital) or "nino:p" (paper), "pack:d", "pack:p" */
+  var cart = {};
+  try {
+    var saved = JSON.parse(localStorage.getItem("dodos-cart-2") || "{}");
+    Object.keys(saved).forEach(function (k) {
+      var q = k.split(":");
+      if ((BY_ID[q[0]] || q[0] === "pack") && (q[1] === "d" || q[1] === "p") && saved[k] > 0) cart[k] = Math.min(20, saved[k] | 0);
+    });
+  } catch (e) {}
+  function persist() { try { localStorage.setItem("dodos-cart-2", JSON.stringify(cart)); } catch (e) {} }
+  function add(key) { cart[key] = Math.min(20, (cart[key] || 0) + 1); persist(); renderCart(); }
+  function setQty(key, q) { if (q <= 0) delete cart[key]; else cart[key] = Math.min(20, q); persist(); renderCart(); }
+  function renderCart() {
+    var keys = Object.keys(cart), n = 0, total = 0, html = "";
+    keys.forEach(function (key) {
+      var q = cart[key], it = info(key);
+      n += q; total += q * it.price;
+      html += '<div class="line"><div>' + (it.b ? scene(it.b, 0) : '<svg viewBox="0 0 300 240" aria-hidden="true"><rect width="300" height="240" fill="#3a3c8e"/><circle cx="150" cy="120" r="58" fill="#f5c556"/></svg>') + '</div>' +
+        '<div><h3>' + it.title + '</h3><p class="meta">' + T(it.f === "d" ? "fmtDLong" : "fmtPLong") + '</p><div class="qty"><button type="button" data-q="' + key + '" data-d="-1" aria-label="' + T("remove") + '">−</button><span>' + q +
+        '</span><button type="button" data-q="' + key + '" data-d="1" aria-label="' + T("addOne") + '">+</button></div></div>' +
+        '<span class="lp">' + money(q * it.price) + '</span></div>';
+    });
+    $("lines").innerHTML = html || '<p class="empty">' + T("empty") + '</p>';
+    $("cartN").textContent = n;
+    $("total").textContent = money(total);
+    $("checkout").disabled = !n;
+    if (!n) $("checkNote").hidden = true;
+  }
+  function openCart() { opener = document.activeElement; $("cartVeil").hidden = false; $("cartClose").focus(); }
+  function closeCart() { $("cartVeil").hidden = true; if (opener && opener.focus) opener.focus(); }
+  $("cartBtn").onclick = openCart;
+  $("cartClose").onclick = closeCart;
+  $("cartVeil").addEventListener("click", function (e) { if (e.target === this) closeCart(); });
+  $("checkout").onclick = function () { $("checkNote").hidden = false; };
+  $("lines").addEventListener("click", function (e) {
+    var t = e.target.closest("[data-q]");
+    if (t) setQty(t.getAttribute("data-q"), (cart[t.getAttribute("data-q")] || 0) + Number(t.getAttribute("data-d")));
+  });
+
+  /* Language */
+  function setLang(l) {
+    if (!UI[l]) return;
+    lang = l;
+    try { localStorage.setItem("dodos-lang", l); } catch (e) {}
+    applyStatic(); renderCards(); renderPack(); renderCart();
+    if (!$("readerVeil").hidden) renderPage();
+  }
+  function initialLang() {
+    var s = null;
+    try { s = localStorage.getItem("dodos-lang"); } catch (e) {}
+    if (s && UI[s]) return s;
+    var n = ((navigator.language || "fr") + "").slice(0, 2).toLowerCase();
+    return UI[n] ? n : "fr";
+  }
+
+  document.addEventListener("click", function (e) {
+    var l = e.target.closest("[data-lang]");
+    if (l) { setLang(l.getAttribute("data-lang")); return; }
+    var r = e.target.closest("[data-read]"), a = e.target.closest("[data-add]");
+    if (r) { openReader(r.getAttribute("data-read")); return; }
+    if (!a) return;
+    add(a.getAttribute("data-add"));
+    if (a.getAttribute("data-from") === "reader") {
+      var before = a.innerHTML;
+      a.textContent = T("added");
+      setTimeout(function () { a.innerHTML = before; }, 1200);
+    } else openCart();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { if (!$("readerVeil").hidden) closeReader(); else if (!$("cartVeil").hidden) closeCart(); }
+    else if (!$("readerVeil").hidden) { if (e.key === "ArrowRight") turn(1); if (e.key === "ArrowLeft") turn(-1); }
+  });
+
+  $("heroArt").innerHTML = scene(BOOKS[0], 0);
+  $("minis").innerHTML = BOOKS.map(function (b) { return scene(b, 0); }).join("");
+  setLang(initialLang());
+})();
+</script>
+
+</body>
+</html>
