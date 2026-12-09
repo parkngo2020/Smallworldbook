@@ -60,8 +60,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 /* Hero */
 .hero {
   background: linear-gradient(160deg, var(--hero-a), var(--hero-b)); color: var(--hero-fg);
-  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
-  padding-top: calc(env(safe-area-inset-top, 0px) + 2.2rem); padding-bottom: 3rem;
+  padding-top: 2rem; padding-bottom: 3rem;
 }
 .hero-in { display: grid; grid-template-columns: 1.1fr .9fr; gap: 2rem; align-items: center; }
 .brand { font-family: var(--font-display); font-weight: 500; letter-spacing: .04em; opacity: .9; margin-bottom: 1.4rem; }
@@ -167,17 +166,49 @@ footer { padding-block: 2.5rem 6rem; color: var(--muted); font-size: .92rem; }
 .lang { display: inline-flex; background: rgba(255, 255, 255, .14); border-radius: 999px; padding: 3px; }
 .lang button { border: 0; background: transparent; color: var(--hero-fg); font-weight: 800; font-size: .85rem; letter-spacing: .04em; padding: .4rem .85rem; border-radius: 999px; }
 .lang button[aria-pressed="true"] { background: var(--moon); color: var(--moon-fg); }
+
+/* Sticky top bar with search */
+html { scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 5.5rem); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 31; background: var(--hero-a); }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 30; background: var(--hero-a); color: var(--hero-fg); padding-block: .6rem; }
+.bar-in { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.bar .brand { margin: 0; order: 0; }
+.search { position: relative; order: 1; flex: 1 1 280px; max-width: 460px; min-width: 0; }
+.search svg { position: absolute; left: .9rem; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; opacity: .85; pointer-events: none; }
+.search input { width: 100%; min-width: 0; font: inherit; font-size: 1rem; color: var(--hero-fg); background: rgba(255, 255, 255, .14);
+  border: 2px solid transparent; border-radius: 999px; padding: .5rem 2.5rem .5rem 2.7rem; -webkit-appearance: none; appearance: none; }
+.search input::placeholder { color: rgba(243, 241, 255, .72); opacity: 1; }
+.search input:focus { outline: none; border-color: var(--moon); background: rgba(255, 255, 255, .2); }
+.search input::-webkit-search-cancel-button { -webkit-appearance: none; display: none; }
+.search .clear { position: absolute; right: .35rem; top: 50%; transform: translateY(-50%); width: 32px; height: 32px; border: 0; border-radius: 50%;
+  background: transparent; color: var(--hero-fg); font-weight: 800; }
+.bar .lang { order: 2; margin-left: auto; }
+.found { padding-top: 1.6rem; color: var(--muted); font-weight: 700; }
+body.searching .hero, body.searching main > section:not(#livres):not(#nouveaux) { display: none; }
+body.searching #livres, body.searching #nouveaux { padding-top: 1.4rem; }
+@media (max-width: 720px) {
+  .search { order: 3; flex-basis: 100%; max-width: none; }
+  .bar .brand { font-size: 1.05rem; }
+}
 </style>
 
-<header class="hero">
-  <div class="wrap topbar">
+<div class="bar">
+  <div class="wrap bar-in">
     <p class="brand">Les Petits Dodos</p>
+    <div class="search" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      <input id="q" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" data-i18n-ph="searchPh" data-i18n-aria="searchLabel">
+      <button class="clear" id="qClear" type="button" data-i18n-aria="searchClear" hidden>✕</button>
+    </div>
     <div class="lang" role="group" data-i18n-aria="langLabel">
       <button type="button" data-lang="fr" aria-pressed="true">FR</button>
       <button type="button" data-lang="en" aria-pressed="false">EN</button>
       <button type="button" data-lang="it" aria-pressed="false">IT</button>
     </div>
   </div>
+</div>
+
+<header class="hero">
   <div class="wrap hero-in">
     <div>
       <h1 data-i18n="h1"></h1>
@@ -189,6 +220,7 @@ footer { padding-block: 2.5rem 6rem; color: var(--muted); font-size: .92rem; }
 </header>
 
 <main class="wrap">
+  <p class="found" id="found" aria-live="polite" hidden></p>
   <section id="livres">
     <div class="sec-head">
       <h2 data-i18n="booksH"></h2>
@@ -339,7 +371,7 @@ footer { padding-block: 2.5rem 6rem; color: var(--muted); font-size: .92rem; }
 
   var UI = {
     fr: {
-      langLabel: "Langue", h1: "Un petit livre pour chaque doudou",
+      langLabel: "Langue", searchPh: "Chercher une histoire (ours, lune, Nino…)", searchLabel: "Rechercher une histoire", searchClear: "Effacer la recherche", found1: "1 histoire trouvée pour « {q} »", foundN: "{n} histoires trouvées pour « {q} »", noResult: "Aucune histoire pour « {q} ». Essayez un animal, un prénom ou un mot de l'histoire.", h1: "Un petit livre pour chaque doudou",
       lead: "Des histoires de huit pages, une par personnage de nos berceuses. Des phrases courtes, des bâillements, et la fin qui ferme les yeux.",
       cta: "Voir les livres", newH: "Les nouveaux livres", newP: "Une nouvelle histoire pour chaque nouvelle berceuse. Certaines sont en français uniquement.", booksH: "Les cinq livres", booksP: "Touchez une couverture pour feuilleter les 10 pages.",
       cardMeta: "10 pages, dont 8 d'histoire. À télécharger ou en livre papier.", flip: "Feuilleter",
@@ -361,7 +393,7 @@ footer { padding-block: 2.5rem 6rem; color: var(--muted); font-size: .92rem; }
       added: "Ajouté ✓", flipLabel: "Feuilleter {title}"
     },
     en: {
-      langLabel: "Language", h1: "A little book for every cuddly friend",
+      langLabel: "Language", searchPh: "Find a story (bear, moon, Nino…)", searchLabel: "Search for a story", searchClear: "Clear search", found1: "1 story found for “{q}”", foundN: "{n} stories found for “{q}”", noResult: "No story for “{q}”. Try an animal, a name or a word from the story.", h1: "A little book for every cuddly friend",
       lead: "Stories of eight pages, one for each character from our lullabies. Short sentences, yawns, and an ending that closes little eyes.",
       cta: "See the books", newH: "The new books", newP: "A new story for every new lullaby. Some are available in French or Italian only.", booksH: "The five books", booksP: "Tap a cover to flip through the 10 pages.",
       cardMeta: "10 pages, 8 of them story. Download or paper book.", flip: "Flip through",
@@ -383,7 +415,7 @@ footer { padding-block: 2.5rem 6rem; color: var(--muted); font-size: .92rem; }
       added: "Added ✓", flipLabel: "Flip through {title}"
     },
     it: {
-      langLabel: "Lingua", h1: "Un piccolo libro per ogni pupazzo del cuore",
+      langLabel: "Lingua", searchPh: "Cerca una storia (orso, luna, Nino…)", searchLabel: "Cerca una storia", searchClear: "Cancella la ricerca", found1: "1 storia trovata per «{q}»", foundN: "{n} storie trovate per «{q}»", noResult: "Nessuna storia per «{q}». Prova un animale, un nome o una parola della storia.", h1: "Un piccolo libro per ogni pupazzo del cuore",
       lead: "Storie di otto pagine, una per ogni personaggio delle nostre ninne nanne. Frasi brevi, sbadigli e un finale che chiude gli occhi.",
       cta: "Scopri i libri", newH: "I nuovi libri", newP: "Una nuova storia per ogni nuova ninna nanna. Alcune sono disponibili solo in francese.", booksH: "I cinque libri", booksP: "Tocca una copertina per sfogliare le 10 pagine.",
       cardMeta: "10 pagine, 8 di storia. Da scaricare o in libro di carta.", flip: "Sfoglia",
@@ -656,6 +688,7 @@ footer { padding-block: 2.5rem 6rem; color: var(--muted); font-size: .92rem; }
     document.documentElement.lang = lang;
     Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (el) { el.textContent = T(el.getAttribute("data-i18n")); });
     Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria]"), function (el) { el.setAttribute("aria-label", T(el.getAttribute("data-i18n-aria"))); });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-ph]"), function (el) { el.setAttribute("placeholder", T(el.getAttribute("data-i18n-ph"))); });
     Array.prototype.forEach.call(document.querySelectorAll("[data-lang]"), function (el) {
       el.setAttribute("aria-pressed", el.getAttribute("data-lang") === lang ? "true" : "false");
     });
@@ -666,6 +699,7 @@ footer { padding-block: 2.5rem 6rem; color: var(--muted); font-size: .92rem; }
     BOOKS.forEach(function (b) {
       var title = b.title[lang], el = document.createElement("article");
       el.className = "card";
+      el.setAttribute("data-id", b.id);
       el.innerHTML =
         '<button class="cover" type="button" data-read="' + b.id + '" aria-label="' + fill(T("flipLabel"), { title: title }) + '">' + scene(b, 0) + '</button>' +
         '<div class="card-body"><h3>' + title + '</h3><p class="meta">' + T("cardMeta") + '</p>' +
@@ -675,6 +709,34 @@ footer { padding-block: 2.5rem 6rem; color: var(--muted); font-size: .92rem; }
       (b.n ? grid2 : grid).appendChild(el);
     });
   }
+  /* Search: every word typed must appear in the name, a title (any language) or the story text */
+  var HAY = {};
+  function norm(x) { return (x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+  function hay(b) {
+    var k = b.id + ":" + lang;
+    if (!HAY[k]) HAY[k] = norm([b.name, b.title.fr, b.title.en, b.title.it, (b.pages[lang] || b.pages.fr).join(" ")].join(" "));
+    return HAY[k];
+  }
+  function applyFilter() {
+    var raw = $("q").value.trim(), toks = norm(raw).split(/\s+/).filter(Boolean), n = 0, a = 0, c = 0;
+    document.body.classList.toggle("searching", toks.length > 0);
+    $("qClear").hidden = !$("q").value;
+    Array.prototype.forEach.call(document.querySelectorAll(".card[data-id]"), function (el) {
+      var b = BY_ID[el.getAttribute("data-id")], h = hay(b);
+      var ok = toks.every(function (t) { return h.indexOf(t) > -1; });
+      el.hidden = !ok;
+      if (ok) { n++; if (b.n) c++; else a++; }
+    });
+    $("livres").hidden = toks.length > 0 && a === 0;
+    $("nouveaux").hidden = toks.length > 0 && c === 0;
+    var f = $("found");
+    f.hidden = toks.length === 0;
+    f.textContent = !toks.length ? "" : n === 0 ? fill(T("noResult"), { q: raw }) : fill(T(n === 1 ? "found1" : "foundN"), { n: n, q: raw });
+  }
+  $("q").addEventListener("input", function () { var was = document.body.classList.contains("searching"); applyFilter(); if (!was && $("q").value.trim()) window.scrollTo(0, 0); });
+  $("q").addEventListener("keydown", function (e) { if (e.key === "Escape" && this.value) { this.value = ""; applyFilter(); e.stopPropagation(); } });
+  $("qClear").addEventListener("click", function () { $("q").value = ""; applyFilter(); $("q").focus(); });
+
   function renderPack() {
     $("packBuy").innerHTML =
       '<button class="btn buy" type="button" data-add="pack:d"><span>' + T("fmtDLong") + '</span><b>' + money(PACKP.d) + '</b><s class="old">' + money(PACKOLD.d) + '</s></button>' +
@@ -755,7 +817,7 @@ footer { padding-block: 2.5rem 6rem; color: var(--muted); font-size: .92rem; }
     if (!UI[l]) return;
     lang = l;
     try { localStorage.setItem("dodos-lang", l); } catch (e) {}
-    applyStatic(); renderCards(); renderPack(); renderCart();
+    applyStatic(); renderCards(); applyFilter(); renderPack(); renderCart();
     if (!$("readerVeil").hidden) renderPage();
   }
   function initialLang() {
