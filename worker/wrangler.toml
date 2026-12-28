@@ -1,0 +1,18 @@
+name = "petits-dodos-download"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+[[r2_buckets]]
+binding = "BOOKS"
+bucket_name = "petits-dodos-pdf"
+
+[vars]
+# The address of the shop (no trailing slash)
+ALLOWED_ORIGIN = "https://parkngo2020.github.io"
+# The two Stripe payment links created for the shop
+PLINK_BOOK = "plink_1UraCWLUvZcwTIAmlZh0n8Lr"
+PLINK_PACK = "plink_1UraCXLUvZcwTIAmKE6Vfah7"
+# The books in the "collection des cinq"
+PACK_IDS = "nino,flocon,mina,bulle,poum"
+
+# The Stripe key is a SECRET: it is never written here. See README.md (wrangler secret put STRIPE_KEY).

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Merci – Les Petits Dodos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root { --bg: #f4f2fc; --surface: #ffffff; --fg: #26234d; --muted: #625f8a; --line: #dcd8f2; --moon: #f5c556; --moon-fg: #2a2350;
+  --hero-a: #1a1e52; --hero-b: #3a3c8e; --hero-fg: #f3f1ff; --shadow: 0 6px 24px rgba(40, 35, 100, .12); color-scheme: light; }
+@media (prefers-color-scheme: dark) { :root { --bg: #12142f; --surface: #1d2050; --fg: #ecebff; --muted: #aaa8d6; --line: #2e3270; --shadow: 0 6px 24px rgba(0, 0, 0, .4); color-scheme: dark; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 17px/1.55 "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif; }
+h1, h2 { font-family: "Fredoka", "Trebuchet MS", system-ui, sans-serif; font-weight: 600; line-height: 1.15; margin: 0; text-wrap: balance; }
+.top { background: linear-gradient(160deg, var(--hero-a), var(--hero-b)); color: var(--hero-fg); padding: 1.4rem max(16px, env(safe-area-inset-right, 0px)) 2.2rem max(16px, env(safe-area-inset-left, 0px)); }
+.wrap { max-width: 640px; margin: 0 auto; }
+.brand { font-family: "Fredoka", system-ui, sans-serif; letter-spacing: .04em; opacity: .9; margin: 0 0 1.2rem; }
+.top h1 { font-size: clamp(1.9rem, 6vw, 2.6rem); }
+main { padding: 1.6rem max(16px, env(safe-area-inset-right, 0px)) 4rem max(16px, env(safe-area-inset-left, 0px)); }
+.card { background: var(--surface); border-radius: 18px; box-shadow: var(--shadow); padding: 1.1rem 1.2rem; display: flex; gap: .8rem 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; margin-top: .9rem; }
+.card h2 { font-size: 1.15rem; min-width: 0; flex: 1 1 14rem; }
+.btn { display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: 999px; padding: .6rem 1.2rem; font: inherit; font-weight: 800; text-decoration: none; background: var(--moon); color: var(--moon-fg); cursor: pointer; }
+.btn:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+.msg { color: var(--muted); }
+.back { display: inline-block; margin-top: 1.6rem; color: var(--fg); font-weight: 800; }
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><p class="brand">Les Petits Dodos</p><h1 id="h1"></h1></div></header>
+<main><div class="wrap">
+  <p class="msg" id="msg" aria-live="polite"></p>
+  <div id="list"></div>
+  <a class="back" id="back" href="./"></a>
+</div></main>
+<script>
+(function () {
+  var L = { fr: {
+      h1: "Merci pour votre achat", loading: "Préparation de vos livres…", dl: "Télécharger le PDF", back: "Retour à la boutique",
+      ok: "Votre paiement est confirmé. Téléchargez vos livres ci-dessous. Gardez cette page dans vos favoris pour les retrouver.",
+      notpaid: "Le paiement n'est pas encore confirmé. Patientez quelques secondes puis rechargez cette page.", reload: "Recharger",
+      nosession: "Cette page s'ouvre juste après un paiement. Aucun achat n'a été trouvé.",
+      notready: "Le téléchargement n'est pas encore ouvert sur cette boutique. Conservez votre e-mail de reçu Stripe.",
+      error: "Impossible de vérifier votre achat pour le moment. Rechargez la page dans un instant."
+    }, en: {
+      h1: "Thank you for your purchase", loading: "Getting your books ready…", dl: "Download the PDF", back: "Back to the shop",
+      ok: "Your payment is confirmed. Download your books below. Bookmark this page to find them again.",
+      notpaid: "The payment is not confirmed yet. Wait a few seconds, then reload this page.", reload: "Reload",
+      nosession: "This page opens right after a payment. No purchase was found.",
+      notready: "Downloads are not open yet on this shop. Keep your Stripe receipt e-mail.",
+      error: "We cannot check your purchase right now. Reload the page in a moment."
+    }, it: {
+      h1: "Grazie per il tuo acquisto", loading: "Preparo i tuoi libri…", dl: "Scarica il PDF", back: "Torna al negozio",
+      ok: "Il pagamento è confermato. Scarica i tuoi libri qui sotto. Salva questa pagina tra i preferiti per ritrovarli.",
+      notpaid: "Il pagamento non è ancora confermato. Attendi qualche secondo, poi ricarica la pagina.", reload: "Ricarica",
+      nosession: "Questa pagina si apre subito dopo un pagamento. Nessun acquisto trovato.",
+      notready: "I download non sono ancora aperti su questo negozio. Conserva l'e-mail di ricevuta di Stripe.",
+      error: "Non riusciamo a verificare il tuo acquisto in questo momento. Ricarica la pagina tra poco."
+    } };
+  var lang = "fr";
+  try { var s = localStorage.getItem("dodos-lang"); if (s && L[s]) lang = s; else { var n = (navigator.language || "fr").slice(0, 2); if (L[n]) lang = n; } } catch (e) {}
+  var T = L[lang], $ = function (id) { return document.getElementById(id); };
+  document.documentElement.lang = lang;
+  $("h1").textContent = T.h1; $("back").textContent = T.back; $("msg").textContent = T.loading;
+
+  var sid = new URLSearchParams(location.search).get("session_id") || "";
+  if (!/^cs_(live|test)_[A-Za-z0-9]+$/.test(sid)) { $("msg").textContent = T.nosession; return; }
+
+  function json(u) { return fetch(u).then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); }); }
+  function reloadBtn() { var b = document.createElement("button"); b.className = "btn"; b.type = "button"; b.textContent = T.reload; b.onclick = function () { location.reload(); }; $("list").appendChild(b); }
+
+  Promise.all([json("data/payments.json"), json("data/books.json")]).then(function (r) {
+    var worker = ((r[0].body || {}).worker || "").replace(/\/+$/, ""), books = r[1].body || [], byId = {};
+    books.forEach(function (b) { byId[b.id] = b; });
+    if (!worker) { $("msg").textContent = T.notready; return; }
+    return json(worker + "/order?session_id=" + encodeURIComponent(sid)).then(function (o) {
+      if (o.status === 200 && o.body.files) {
+        $("msg").textContent = T.ok;
+        o.body.files.forEach(function (f) {
+          var m = /^(.*)-(fr|en|it)$/.exec(f), b = m && byId[m[1]], title = b ? (b.title[m[2]] || b.title.fr) : f;
+          var card = document.createElement("div"); card.className = "card";
+          var h = document.createElement("h2"); h.textContent = title;
+          var a = document.createElement("a"); a.className = "btn"; a.textContent = T.dl;
+          a.href = worker + "/download?session_id=" + encodeURIComponent(sid) + "&file=" + encodeURIComponent(f);
+          card.appendChild(h); card.appendChild(a); $("list").appendChild(card);
+        });
+      } else if (o.body && o.body.error === "not_paid") { $("msg").textContent = T.notpaid; reloadBtn(); }
+      else { $("msg").textContent = T.error; reloadBtn(); }
+    });
+  }).catch(function () { $("msg").textContent = T.error; reloadBtn(); });
+})();
+</script>
+</body>
+</html>

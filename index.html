@@ -190,6 +190,12 @@ body.searching #livres, body.searching #nouveaux { padding-top: 1.4rem; }
   .search { order: 3; flex-basis: 100%; max-width: none; }
   .bar .brand { font-size: 1.05rem; }
 }
+.page-art.locked svg { filter: blur(8px); }
+.locked-msg { font-family: var(--font-display); font-weight: 500; font-size: 1.15rem; line-height: 1.4; color: var(--fg); }
+.btn.soon { background: var(--line); color: var(--muted); cursor: default; }
+.btn.soon span { font-size: .95rem; }
+a.btn.buy { text-decoration: none; }
+.cart-btn { display: none !important; }
 </style>
 
 <div class="bar">
@@ -297,7 +303,7 @@ body.searching #livres, body.searching #nouveaux { padding-top: 1.4rem; }
 <script>
 (function () {
   var CHAR = {};
-  var DATA_V = "6a35faa6";
+  var DATA_V = "fabd6fa6";
 
   var LANGS = ["fr", "en", "it"];
   var LOCALE = { fr: "fr-FR", en: "en-GB", it: "it-IT" };
@@ -305,19 +311,19 @@ body.searching #livres, body.searching #nouveaux { padding-top: 1.4rem; }
 
   var UI = {
     fr: {
-      langLabel: "Langue", loadErr: "Impossible de charger les livres. Rechargez la page ou ouvrez le site par son adresse web.", searchPh: "Chercher une histoire (ours, lune, Nino…)", searchLabel: "Rechercher une histoire", searchClear: "Effacer la recherche", found1: "1 histoire trouvée pour « {q} »", foundN: "{n} histoires trouvées pour « {q} »", noResult: "Aucune histoire pour « {q} ». Essayez un animal, un prénom ou un mot de l'histoire.", h1: "Un petit livre pour chaque doudou",
+      langLabel: "Langue", buyBook: "Livre complet (PDF)", buyPack: "Collection des cinq (PDF)", soon: "Achat bientôt disponible", locked: "La suite de l'histoire est dans le livre complet, à télécharger après achat.", loadErr: "Impossible de charger les livres. Rechargez la page ou ouvrez le site par son adresse web.", searchPh: "Chercher une histoire (ours, lune, Nino…)", searchLabel: "Rechercher une histoire", searchClear: "Effacer la recherche", found1: "1 histoire trouvée pour « {q} »", foundN: "{n} histoires trouvées pour « {q} »", noResult: "Aucune histoire pour « {q} ». Essayez un animal, un prénom ou un mot de l'histoire.", h1: "Un petit livre pour chaque doudou",
       lead: "Des histoires de huit pages, une par personnage de nos berceuses. Des phrases courtes, des bâillements, et la fin qui ferme les yeux.",
-      cta: "Voir les livres", newH: "Les nouveaux livres", newP: "Une nouvelle histoire pour chaque nouvelle berceuse. Certaines sont en français uniquement.", booksH: "Les cinq livres", booksP: "Touchez une couverture pour feuilleter les 10 pages.",
-      cardMeta: "10 pages, dont 8 d'histoire. À télécharger ou en livre papier.", flip: "Feuilleter",
+      cta: "Voir les livres", newH: "Les nouveaux livres", newP: "Une nouvelle histoire pour chaque nouvelle berceuse. Certaines sont en français uniquement.", booksH: "Les cinq livres", booksP: "Touchez une couverture pour lire un extrait gratuit.",
+      cardMeta: "Extrait gratuit. Livre complet en PDF à télécharger après achat.", flip: "Lire l'extrait",
       fmtD: "Numérique", fmtP: "Livre", fmtDLong: "Numérique, à télécharger", fmtPLong: "Livre papier", packPap: "Livres papier",
       packH: "La collection des cinq",
       packP: "Nino, Flocon, Mina, Bulle et Poum réunis. Une histoire différente chaque soir de la semaine, et deux soirs pour réclamer la préférée.",
       packTitle: "La collection des cinq livres",
       a1h: "Nés des berceuses", a1p: "Chaque personnage vient d'une de nos vidéos de comptines pour s'endormir. Les livres gardent le même calme.",
       a2h: "Huit pages, pas une de plus", a2p: "Une image, un petit texte. Assez court pour une dernière histoire, assez long pour bâiller deux fois.",
-      a3h: "Numérique ou papier", a3p: "Le livre à télécharger coûte {d}. Le livre papier, à feuilleter au lit, coûte {p}.",
+      a3h: "Un PDF à garder", a3p: "Le livre complet coûte {d}, à télécharger juste après le paiement. La collection des cinq coûte {p}.",
       a4h: "Une fin qui endort", a4p: "Chaque histoire s'achève sur un personnage endormi, et sur un « bonne nuit » à dire à voix basse.",
-      footer: "Les Petits Dodos. Prix indicatifs : le paiement en ligne n'est pas encore activé sur cette boutique.",
+      footer: "Les Petits Dodos. Livres illustrés à télécharger en PDF. Paiement sécurisé par Stripe.",
       cart: "Panier", cartTitle: "Votre panier", total: "Total", checkout: "Passer commande",
       checkNote: "Le paiement en ligne n'est pas encore activé. Votre panier est gardé sur cet appareil pour l'ouverture de la boutique.",
       empty: "Le panier est vide. Choisissez une histoire pour ce soir.",
@@ -327,19 +333,19 @@ body.searching #livres, body.searching #nouveaux { padding-top: 1.4rem; }
       added: "Ajouté ✓", flipLabel: "Feuilleter {title}"
     },
     en: {
-      langLabel: "Language", loadErr: "Could not load the books. Reload the page or open the site from its web address.", searchPh: "Find a story (bear, moon, Nino…)", searchLabel: "Search for a story", searchClear: "Clear search", found1: "1 story found for “{q}”", foundN: "{n} stories found for “{q}”", noResult: "No story for “{q}”. Try an animal, a name or a word from the story.", h1: "A little book for every cuddly friend",
+      langLabel: "Language", buyBook: "Full book (PDF)", buyPack: "Collection of five (PDF)", soon: "Buying opens soon", locked: "The rest of the story is in the full book, available to download after purchase.", loadErr: "Could not load the books. Reload the page or open the site from its web address.", searchPh: "Find a story (bear, moon, Nino…)", searchLabel: "Search for a story", searchClear: "Clear search", found1: "1 story found for “{q}”", foundN: "{n} stories found for “{q}”", noResult: "No story for “{q}”. Try an animal, a name or a word from the story.", h1: "A little book for every cuddly friend",
       lead: "Stories of eight pages, one for each character from our lullabies. Short sentences, yawns, and an ending that closes little eyes.",
-      cta: "See the books", newH: "The new books", newP: "A new story for every new lullaby. Some are available in French or Italian only.", booksH: "The five books", booksP: "Tap a cover to flip through the 10 pages.",
-      cardMeta: "10 pages, 8 of them story. Download or paper book.", flip: "Flip through",
+      cta: "See the books", newH: "The new books", newP: "A new story for every new lullaby. Some are available in French or Italian only.", booksH: "The five books", booksP: "Tap a cover to read a free excerpt.",
+      cardMeta: "Free excerpt. Full book as a PDF to download after purchase.", flip: "Read the excerpt",
       fmtD: "Digital", fmtP: "Paper book", fmtDLong: "Digital download", fmtPLong: "Paper book", packPap: "Paper books",
       packH: "The collection of five",
       packP: "Nino, Flocon, Mina, Bulle and Poum together. A different story each night of the week, and two nights to ask for the favorite.",
       packTitle: "The collection of five books",
       a1h: "Born from lullabies", a1p: "Every character comes from one of our bedtime nursery rhyme videos. The books keep the same calm.",
       a2h: "Eight pages, not one more", a2p: "One picture, one short text. Short enough for one last story, long enough for two yawns.",
-      a3h: "Digital or paper", a3p: "The downloadable book costs {d}. The paper book, to flip through in bed, costs {p}.",
+      a3h: "A PDF to keep", a3p: "The full book costs {d}, to download right after payment. The collection of five costs {p}.",
       a4h: "An ending that lulls", a4p: "Every story ends with a sleeping character, and a “good night” to say in a whisper.",
-      footer: "Les Petits Dodos. Indicative prices: online payment is not yet active on this shop.",
+      footer: "Les Petits Dodos. Illustrated books to download as PDF. Secure payment by Stripe.",
       cart: "Cart", cartTitle: "Your cart", total: "Total", checkout: "Check out",
       checkNote: "Online payment is not active yet. Your cart is kept on this device for when the shop opens.",
       empty: "Your cart is empty. Pick a story for tonight.",
@@ -349,19 +355,19 @@ body.searching #livres, body.searching #nouveaux { padding-top: 1.4rem; }
       added: "Added ✓", flipLabel: "Flip through {title}"
     },
     it: {
-      langLabel: "Lingua", loadErr: "Impossibile caricare i libri. Ricarica la pagina o apri il sito dal suo indirizzo web.", searchPh: "Cerca una storia (orso, luna, Nino…)", searchLabel: "Cerca una storia", searchClear: "Cancella la ricerca", found1: "1 storia trovata per «{q}»", foundN: "{n} storie trovate per «{q}»", noResult: "Nessuna storia per «{q}». Prova un animale, un nome o una parola della storia.", h1: "Un piccolo libro per ogni pupazzo del cuore",
+      langLabel: "Lingua", buyBook: "Libro completo (PDF)", buyPack: "Collezione dei cinque (PDF)", soon: "Acquisto presto disponibile", locked: "Il resto della storia è nel libro completo, da scaricare dopo l'acquisto.", loadErr: "Impossibile caricare i libri. Ricarica la pagina o apri il sito dal suo indirizzo web.", searchPh: "Cerca una storia (orso, luna, Nino…)", searchLabel: "Cerca una storia", searchClear: "Cancella la ricerca", found1: "1 storia trovata per «{q}»", foundN: "{n} storie trovate per «{q}»", noResult: "Nessuna storia per «{q}». Prova un animale, un nome o una parola della storia.", h1: "Un piccolo libro per ogni pupazzo del cuore",
       lead: "Storie di otto pagine, una per ogni personaggio delle nostre ninne nanne. Frasi brevi, sbadigli e un finale che chiude gli occhi.",
-      cta: "Scopri i libri", newH: "I nuovi libri", newP: "Una nuova storia per ogni nuova ninna nanna. Alcune sono disponibili solo in francese.", booksH: "I cinque libri", booksP: "Tocca una copertina per sfogliare le 10 pagine.",
-      cardMeta: "10 pagine, 8 di storia. Da scaricare o in libro di carta.", flip: "Sfoglia",
+      cta: "Scopri i libri", newH: "I nuovi libri", newP: "Una nuova storia per ogni nuova ninna nanna. Alcune sono disponibili solo in francese.", booksH: "I cinque libri", booksP: "Tocca una copertina per leggere un estratto gratuito.",
+      cardMeta: "Estratto gratuito. Libro completo in PDF da scaricare dopo l'acquisto.", flip: "Leggi l'estratto",
       fmtD: "Digitale", fmtP: "Libro", fmtDLong: "Digitale, da scaricare", fmtPLong: "Libro di carta", packPap: "Libri di carta",
       packH: "La collezione dei cinque",
       packP: "Nino, Flocon, Mina, Bulle e Poum insieme. Una storia diversa per ogni sera della settimana, e due sere per chiedere la preferita.",
       packTitle: "La collezione dei cinque libri",
       a1h: "Nati dalle ninne nanne", a1p: "Ogni personaggio viene da uno dei nostri video di filastrocche per addormentarsi. I libri mantengono la stessa calma.",
       a2h: "Otto pagine, non una di più", a2p: "Un'immagine, un breve testo. Abbastanza corto per un'ultima storia, abbastanza lungo per due sbadigli.",
-      a3h: "Digitale o di carta", a3p: "Il libro da scaricare costa {d}. Il libro di carta, da sfogliare a letto, costa {p}.",
+      a3h: "Un PDF da conservare", a3p: "Il libro completo costa {d}, da scaricare subito dopo il pagamento. La collezione dei cinque costa {p}.",
       a4h: "Un finale che fa addormentare", a4p: "Ogni storia finisce con un personaggio addormentato e una «buonanotte» da dire a bassa voce.",
-      footer: "Les Petits Dodos. Prezzi indicativi: il pagamento online non è ancora attivo su questo negozio.",
+      footer: "Les Petits Dodos. Libri illustrati da scaricare in PDF. Pagamento sicuro con Stripe.",
       cart: "Carrello", cartTitle: "Il tuo carrello", total: "Totale", checkout: "Ordina",
       checkNote: "Il pagamento online non è ancora attivo. Il carrello resta salvato su questo dispositivo fino all'apertura del negozio.",
       empty: "Il carrello è vuoto. Scegli una storia per stasera.",
@@ -444,8 +450,7 @@ body.searching #livres, body.searching #nouveaux { padding-top: 1.4rem; }
         '<button class="cover" type="button" data-read="' + b.id + '" aria-label="' + fill(T("flipLabel"), { title: title }) + '">' + scene(b, 0) + '</button>' +
         '<div class="card-body"><h3>' + title + '</h3><p class="meta">' + T("cardMeta") + '</p>' +
         '<div class="card-foot"><button class="btn btn-ghost wide" type="button" data-read="' + b.id + '">' + T("flip") + '</button>' +
-        '<button class="btn buy" type="button" data-add="' + b.id + ':d"><span>' + T("fmtD") + '</span><b>' + money(PRICE.d) + '</b></button>' +
-        '<button class="btn btn-moon buy" type="button" data-add="' + b.id + ':p"><span>' + T("fmtP") + '</span><b>' + money(PRICE.p) + '</b></button></div></div>';
+        buyLink("book", b, "wide") + '</div></div>';
       (b.n ? grid2 : grid).appendChild(el);
     });
   }
@@ -484,11 +489,18 @@ body.searching #livres, body.searching #nouveaux { padding-top: 1.4rem; }
   $("q").addEventListener("keydown", function (e) { if (e.key === "Escape" && this.value) { this.value = ""; applyFilter(); e.stopPropagation(); } });
   $("qClear").addEventListener("click", function () { $("q").value = ""; applyFilter(); $("q").focus(); });
 
+  var PAY = {};
+  function buyLink(kind, b, cls) {
+    var base = PAY[kind];
+    if (!base) return '<span class="btn buy soon ' + cls + '" aria-disabled="true"><span>' + T("soon") + '</span></span>';
+    var l = b.langs.indexOf(lang) > -1 ? lang : "fr";
+    var url = base + (base.indexOf("?") > -1 ? "&" : "?") + "client_reference_id=" + encodeURIComponent(b.id + "-" + l);
+    return '<a class="btn btn-moon buy ' + cls + '" href="' + url + '" target="_blank" rel="noopener"><span>' + T(kind === "pack" ? "buyPack" : "buyBook") +
+      '</span><b>' + money(kind === "pack" ? PACKP.d : PRICE.d) + '</b></a>';
+  }
   function renderPack() {
-    $("packBuy").innerHTML =
-      '<button class="btn buy" type="button" data-add="pack:d"><span>' + T("fmtDLong") + '</span><b>' + money(PACKP.d) + '</b><s class="old">' + money(PACKOLD.d) + '</s></button>' +
-      '<button class="btn btn-moon buy" type="button" data-add="pack:p"><span>' + T("packPap") + '</span><b>' + money(PACKP.p) + '</b><s class="old">' + money(PACKOLD.p) + '</s></button>';
-    $("aboutPrices").textContent = fill(T("a3p"), { d: money(PRICE.d), p: money(PRICE.p) });
+    $("packBuy").innerHTML = buyLink("pack", { id: "pack", langs: ["fr", "en", "it"] }, "") + '<s class="old">' + money(PACKOLD.d) + '</s>';
+    $("aboutPrices").textContent = fill(T("a3p"), { d: money(PRICE.d), p: money(PACKP.d) });
   }
 
   /* Reader */
@@ -497,14 +509,16 @@ body.searching #livres, body.searching #nouveaux { padding-top: 1.4rem; }
     $("readerTitle").textContent = title;
     $("pageArt").innerHTML = scene(b, p);
     if (p === 0) t.innerHTML = '<h2>' + title + '</h2><p class="sub">' + T("coverSub") + '</p>';
-    else if (p === 9) t.innerHTML = '<h2>' + T("end") + '</h2><p class="sub">' + fill(T("endSub"), { name: b.name }) + '</p>';
-    else { t.innerHTML = '<p class="story"></p>'; var pg = b.pages && (b.pages[lang] || b.pages.fr); t.firstChild.textContent = pg ? pg[p - 1] : "…"; }
+    else if (p === 9 && !(b.pages && (b.pages[lang] || b.pages.fr).length < 8)) t.innerHTML = '<h2>' + T("end") + '</h2><p class="sub">' + fill(T("endSub"), { name: b.name }) + '</p>';
+    else { t.innerHTML = '<p class="story"></p>'; var pg = b.pages && (b.pages[lang] || b.pages.fr);
+      if (pg && p - 1 >= pg.length) { t.innerHTML = '<p class="locked-msg"></p>'; t.firstChild.textContent = T("locked"); }
+      else t.firstChild.textContent = pg ? pg[p - 1] : "…"; }
+    var lk = b.pages && (b.pages[lang] || b.pages.fr);
+    $("pageArt").classList.toggle("locked", !!lk && p >= 1 && p - 1 >= lk.length);
     $("count").textContent = (p + 1) + " / 10";
     $("prev").disabled = p === 0;
     $("next").disabled = p === 9;
-    $("readerBuy").innerHTML = ["d", "p"].map(function (f) {
-      return '<button class="btn buy' + (f === "p" ? " btn-moon" : "") + '" type="button" data-from="reader" data-add="' + b.id + ':' + f + '"><span>' + T(f === "d" ? "fmtD" : "fmtP") + '</span><b>' + money(PRICE[f]) + '</b></button>';
-    }).join("");
+    $("readerBuy").innerHTML = buyLink("book", b, "");
   }
   function openReader(id) {
     opener = document.activeElement;
@@ -604,8 +618,8 @@ body.searching #livres, body.searching #nouveaux { padding-top: 1.4rem; }
 
   function getJSON(u) { return fetch(u + "?v=" + DATA_V).then(function (r) { if (!r.ok) throw new Error(u); return r.json(); }); }
   lang = initialLang(); applyStatic(); renderCart();
-  Promise.all([getJSON("data/books.json"), getJSON("data/characters.json")]).then(function (r) {
-    BOOKS = r[0]; CHAR = r[1];
+  Promise.all([getJSON("data/books.json"), getJSON("data/characters.json"), getJSON("data/payments.json").catch(function () { return {}; })]).then(function (r) {
+    BOOKS = r[0]; CHAR = r[1]; PAY = r[2] || {};
     BOOKS.forEach(function (b) { BY_ID[b.id] = b; });
     $("heroArt").innerHTML = scene(BOOKS[0], 0);
     $("minis").innerHTML = BOOKS.slice(0, 5).map(function (b) { return scene(b, 0); }).join("");

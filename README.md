@@ -17,3 +17,11 @@ python3 tools/split_site.py page-complete.html dossier-de-sortie
 ```
 
 Il faut Python 3 et Node. Copier ensuite `index.html` et `data/` dans ce dépôt.
+
+## Paiement et téléchargement (version PDF)
+
+- Le site n'affiche que 3 pages de chaque livre (`tools/split_site.py --excerpt 3`).
+- Le livre complet est un PDF vendu 1,99 € (pack des 5 livres : 8 €) via Stripe Payment Links.
+- `data/payments.json` contient les liens de paiement et l'adresse du Worker. Vide (`{}`) = achat désactivé.
+- `worker/` : Cloudflare Worker qui vérifie le paiement et sert les PDF (voir `worker/README.md`).
+- `tools/make_pdfs.js` génère les PDF ; les histoires complètes ne doivent jamais être publiées ici.
