@@ -87,9 +87,9 @@ main { padding: 1.6rem max(16px, env(safe-area-inset-right, 0px)) 4rem max(16px,
           card.appendChild(h); card.appendChild(a); $("list").appendChild(card);
         });
       } else if (o.body && o.body.error === "not_paid") { $("msg").textContent = T.notpaid; reloadBtn(); }
-      else { $("msg").textContent = T.error; reloadBtn(); }
+      else { $("msg").textContent = T.error; var d = document.createElement("p"); d.style.cssText = "font-size:.8rem;opacity:.6"; d.textContent = "Code : " + o.status + " " + ((o.body && o.body.error) || "?"); $("list").appendChild(d); reloadBtn(); }
     });
-  }).catch(function () { $("msg").textContent = T.error; reloadBtn(); });
+  }).catch(function (e) { $("msg").textContent = T.error; var d = document.createElement("p"); d.style.cssText = "font-size:.8rem;opacity:.6"; d.textContent = "Code : réseau/CORS " + e; $("list").appendChild(d); reloadBtn(); });
 })();
 </script>
 </body>
