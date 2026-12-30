@@ -13,12 +13,10 @@ Parcours : bouton « Livre complet » → paiement Stripe → retour sur `merci.
    npx wrangler r2 bucket create petits-dodos-pdf
    ```
 
-## 2. Clé Stripe restreinte (jamais la clé secrète complète)
-Stripe → Développeurs → Clés API → « Créer une clé restreinte » : donner uniquement **Sessions Checkout : Lecture**. Puis :
-```
-npx wrangler secret put STRIPE_KEY
-```
-et coller la clé `rk_live_...`. Ne la mettez jamais dans GitHub ni dans un chat.
+## 2. Notification Stripe (webhook, aucune clé Stripe à copier)
+Stripe prévient le Worker à chaque paiement réussi ; le Worker note la commande dans le bucket (`orders/<session>.json`).
+Stripe → Développeurs → Webhooks → ajouter un point de terminaison : URL `https://<votre-worker>.workers.dev/webhook`, événements `checkout.session.completed` et `checkout.session.async_payment_succeeded`.
+Copiez le « secret de signature » (`whsec_...`) et ajoutez-le au Worker comme secret `WEBHOOK_SECRET` (`npx wrangler secret put WEBHOOK_SECRET`). Ne le mettez jamais dans GitHub.
 
 ## 3. Déployer et envoyer les PDF
 ```
@@ -44,5 +42,5 @@ Activez aussi GitHub Pages (Settings → Pages → branche `main`, dossier racin
 Faites un vrai achat à 1,99 € (le compte Stripe est en mode réel), vérifiez le téléchargement, puis remboursez-vous dans Stripe.
 
 ## Sécurité
-- Le Worker ne livre un fichier que si la session est payée, issue de ces deux liens de paiement, et si le fichier correspond au livre acheté (ou aux 5 livres du pack).
+- Le Worker ne livre un fichier que si la commande est enregistrée par un webhook signé Stripe, issue de ces deux liens de paiement, et si le fichier correspond au livre acheté (ou aux 5 livres du pack).
 - Les PDF sont dans un bucket R2 privé.

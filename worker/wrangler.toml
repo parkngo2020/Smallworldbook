@@ -15,4 +15,4 @@ PLINK_PACK = "plink_1UraCXLUvZcwTIAmKE6Vfah7"
 # The books in the "collection des cinq"
 PACK_IDS = "nino,flocon,mina,bulle,poum"
 
-# The Stripe key is a SECRET: it is never written here. See README.md (wrangler secret put STRIPE_KEY).
+# WEBHOOK_SECRET (Stripe signing secret) is a SECRET: never written here. See README.md.
